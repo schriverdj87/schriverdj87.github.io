@@ -5,6 +5,27 @@
 	},
 	
 	{
+		"TITLE": "Zazzle Tag Analysis Tools",
+		"DATE": "May 2025",
+		"IMGURL": "img/zazzletagola.png",
+		"TEXT": "I've been looking into creating designs for <a href='https://www.zazzle.ca/'> Zazzle </a> (a print on demand site). In my research I came across data analytic tools that required payment and/or a download. I made my a couple of my own. First is List Condenser. It takes a list with repeating elements and not only condenses it by removing the repetition, but shows how many times each element came up and sorts by commonality. Second is Zazzle Extractor Invasive which is a Chrome browser extension (which I won't be sharing). This adds 2 buttons to the Zazzle site to copy tags from Zazzle product pages and links from search pages to the clipboard. These tools allow me to go through the products within a particular search, copy the tags from each product into a master list, and then use List Condenser to see the most popular tags to guide my creativity towards making something that will appear in searches.",
+		"RESUME": "",
+		"SECONDARY":"",
+		"LINKS": [
+			"<h3><a href = '{DATLINK}' target = '_blank'>{DATTEXT}</a></h5>",
+			{
+				"DATLINK": "https://schriverdj87.github.io/apps/ListCondenser.html",
+				"DATTEXT": "Try List Condenser!"
+			},
+			{
+				"DATLINK": "https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world",
+				"DATTEXT": "Get Started With Chrome Browser Extensions!"
+			}
+		]
+
+	},
+	
+	{
 		"TITLE": "Space Treasure",
 		"DATE": "April 20 2024 - July 2 2024",
 		"IMGURL": "img/spacetreasure.png",
@@ -47,26 +68,6 @@
 
 	},	
 	
-	{
-		"TITLE": "Higher or Lower",
-		"DATE": "March 10 - 11, 2024",
-		"IMGURL": "img/horl.png",
-		"TEXT": "This is a simple application based on the <a href = \"https://youtube.com/shorts/E8dVgNL_pNQ?si=wtMxi9S5W-sxQ8Kh\" target = \"_blank\"> Tamagotchi number game </a> to get me familiarized with Typescript. You are presented with a number between 1 and 9 and you need to guess if the hidden number is higher or lower. The game ends with 3 wins or losses.</br> One of the challenges with this was getting it to work with an HTML file as what is generated with Typescript does not appear to be intended to do so in a simple manner. I came up with my own solution with Python called <a href = \"https://www.youtube.com/watch?v=t5n5KlXv0Vo\" target = \"_blank\"> FIRMLYGRASPIT</a>.py (still a work in progress).",
-		"RESUME": "",
-		"SECONDARY":"<b>Secondary Technologies:</b>TypeScript, Python",
-		"LINKS": [
-			"<h3><a href = '{DATLINK}' target = '_blank'>{DATTEXT}</a></h5>",
-			{
-				"DATLINK": "apps/higherorlower/index.html",
-				"DATTEXT": "Try It Out!"
-			},
-			{
-				"DATLINK": "https://github.com/schriverdj87/higherorlower",
-				"DATTEXT": "GitHub Repo"
-			}
-		]
-
-	},
 	
 	{
 		"TITLE": "UOM Application",
