@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Condenser</title>
+</head>
+<body>
+    <div>
+
+    <input type = "text" id = "rawText"> <button id = "goButton">GO</button></br>
+    <label>New Lines</label><input type = "checkbox" id = "chkNewlines">
+    <label>Include Number of Repetitions</label><input type = "checkbox" id = "chkRepeat" checked>
+    </br>
+    <label>Order</label>
+    </br>
+    <label>None</label><input type = "radio" name = "order" id = "radNone" value = 0>
+    <label>Repetitions</label><input type = "radio" name = "order" id = "radRep" value = 1 checked>
+    <label>Alphabetical</label><input type = "radio" name = "order" id = "radAlphabetical" value = 2>
+    </div>
+
+    <div id = "output">
+    </br>
+        </br>
+        Takes a list separated by commas and condenses the redundant elements.</br>
+        For Example:</br></br>
+        apple,banana,grape,banana,peach,banana,peach</br></br>
+        becomes:</br></br>
+        banana,peach,grape,apple
+        </br></br>
+        With "Include Number of Repetitions" checked it tells you how many instances there were</br></br>
+        banana (3),peach (2),grape (1),apple (1)
+		</br></br>
+		Paste your list into the search bar and click "GO" to begin.
+
+    </div>
+</body>
+<script>
+window.onload = function()
+{
+    
+    document.getElementById("goButton").onclick = function()
+    {
+        var rawText = document.getElementById("rawText").value + "";
+        var splitText = rawText.split(",");
+        var radios = document.getElementsByName("order");
+        var order = 0
+        radios.forEach(function(value) {
+           if (value.checked)
+           {
+            order = value.value;
+           }
+        })
+        
+        var processedArray = ListCondense(splitText,document.getElementById("chkRepeat").checked,order)
+        var stringToPut = "";
+
+        var firstOne = true
+        processedArray.forEach(function(value)
+        {
+
+
+
+
+            var toPut = value;
+            if (!firstOne){
+                
+                toPut = "," + (document.getElementById("chkNewlines").checked ? "\n":"") + toPut;
+                
+            }
+
+           
+            stringToPut = stringToPut + toPut;
+
+            
+
+            firstOne = false;
+
+        }
+        )
+
+        document.getElementById("output").innerText = stringToPut;
+        
+    }
+}
+
+
+
+    /*
+
+orderMode 
+0 = None
+1 = By Number of instances
+2 = Alphabetically
+*/
+function ListCondense (toGrind,appendRepeat,orderMode)
+{
+  	var JSONcounter = {};
+  
+  	for (var a = 0; a < toGrind.length; a++)
+      {
+        if (toGrind[a] in JSONcounter == false)
+      	{
+          JSONcounter[toGrind[a]] = 1
+        }
+        else
+        {
+          JSONcounter[toGrind[a]] = JSONcounter[toGrind[a]] + 1
+        }
+      }
+  
+  	var keylist = Object.keys(JSONcounter);
+  	var toSend = []
+    
+    for (var b = 0; b < keylist.length; b++)
+     {
+       toPut = appendRepeat ? keylist[b] + " (" + JSONcounter[keylist[b]] + ")" : keylist[b]
+       if (orderMode == 1)
+        {
+        	leNumber = JSONcounter[keylist[b]]
+					if (leNumber < 10)
+          {
+            leNumber = "000" + leNumber;
+          }
+          else if (leNumber < 100)
+          {
+            leNumber = "00" + leNumber;
+          }
+          else if (leNumber < 1000)
+          {
+            leNumber = "0" + leNumber;
+          }
+          
+          toPut = leNumber + "," + toPut;
+            
+        }
+       toSend.push(toPut);
+       
+     }
+  
+  	if (orderMode > 0)
+      {
+        toSend.sort()
+      }
+  
+  	if (orderMode == 1)
+    {
+      
+      toSend.reverse()
+			for (var c = 0; c < toSend.length; c++)
+       {
+         toSend[c] = toSend[c].split(",")[1];
+       }
+    }
+  
+  	return toSend
+}
+</script>
+</html>
