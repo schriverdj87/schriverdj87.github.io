@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BatCat Faraday</title>
     <style>
+        body
+        {
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+            
+        }
+
         #tubes
         {
             display:flex;
@@ -23,7 +29,11 @@
 <body>
     <div id = "UITray"><input type = "text" id = "txtgrindme"><button id = "btndoit">DO IT!</button></div>
     <div id = "tubes">
-
+        <p>
+            This application displays one or more videos from YouTube if you paste their URL into the "search bar" above and click "DO IT!"</br>
+            For multiple URLs separate them with commas. Works with regular videos and shorts together in one go.
+        </p>
+        <p>Example:</br> https://www.youtube.com/watch?v=FEG2aTzAlmU,https://www.youtube.com/shorts/t6VOcD136VQ,https://www.youtube.com/watch?v=a9u2yZvsqHA,https://www.youtube.com/shorts/q_ybfACQyLk</p>
     </div>
 </body>
 <script>
