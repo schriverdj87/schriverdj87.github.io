@@ -4,12 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BatCat Faraday</title>
-    <style></style>
+    <style>
+        #tubes
+        {
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+        }
+
+        iframe
+        {
+            width: 100%;
+            height: 100%;
+        }
+
+    </style>
 </head>
 <body>
     <div id = "UITray"><input type = "text" id = "txtgrindme"><button id = "btndoit">DO IT!</button></div>
     <div id = "tubes">
-<iframe width="560" height="315" src="https://www.youtube.com/embed/yYGDjIWRqN0?si=wZJWohTYlrsJTn_B" title="YouTube video player" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
     </div>
 </body>
@@ -17,13 +30,13 @@
 
 
     var VidsToPut;
-    const VidTemplate = `<iframe width="560" height="315" src="https://www.youtube.com/embed/[CODE HERE]" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    const VidTemplate = `<iframe  src="https://www.youtube.com/embed/[CODE HERE]" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
     window.onload = function () {
         
             //Just wire it directly
             document.getElementById("btndoit").onclick = function ()
             {
-                vidsToPut = "";
+                VidsToPut = "";
 
                 var rawText = document.getElementById("txtgrindme").value;
                 
