@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BatCat Faraday</title>
+    <style></style>
+</head>
+<body>
+    <div id = "UITray"><input type = "text" id = "txtgrindme"><button id = "btndoit">DO IT!</button></div>
+    <div id = "tubes">
+<iframe width="560" height="315" src="https://www.youtube.com/embed/yYGDjIWRqN0?si=wZJWohTYlrsJTn_B" title="YouTube video player" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+    </div>
+</body>
+<script>
+
+
+    var VidsToPut;
+    const VidTemplate = `<iframe width="560" height="315" src="https://www.youtube.com/embed/[CODE HERE]" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    window.onload = function () {
+        
+            //Just wire it directly
+            document.getElementById("btndoit").onclick = function ()
+            {
+                vidsToPut = "";
+
+                var rawText = document.getElementById("txtgrindme").value;
+                
+                //Split into array by comma 
+                var csVd = rawText.split(",");
+
+                csVd.forEach(forEachURL);
+
+                document.getElementById("tubes").innerHTML = VidsToPut;
+
+            }
+
+        }
+
+        function forEachURL(grindme)
+        {
+            //All I want is the code at the end of the video.
+
+            var code = "";
+
+            //Else a short
+            if (grindme.indexOf("short") != -1)
+            {
+                code = grindme.split("/")[grindme.split("/").length-1];
+            }
+            else if (grindme.indexOf("watch") != -1)
+            {
+                code = grindme.split("=")[grindme.split("=").length-1];
+            }
+            
+            if (code != "")
+            {
+                VidsToPut = VidsToPut + VidTemplate.replace("[CODE HERE]",code);
+            }
+            
+            
+        }
+
+</script>
+</html>
+
